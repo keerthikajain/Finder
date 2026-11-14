@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {encodeWav} from '../src/recording.js';
+import {encodeWav,endOfTurnSilenceMs} from '../src/recording.js';
 test('48 kHz microphone becomes 16 kHz mono PCM WAV with correct duration',async()=>{
  const blob=encodeWav([new Float32Array(48000).fill(.5)],48000);
  const view=new DataView(await blob.arrayBuffer());
@@ -12,4 +12,10 @@ test('capture is capped at 28 seconds and empty input is rejected',async()=>{
  assert.throws(()=>encodeWav([],16000));
  const v=new DataView(await encodeWav([new Float32Array(16000*31)],16000).arrayBuffer());
  assert.equal(v.getUint32(40,true),16000*28*2);
+});
+
+test('short picking commands use faster silence stop without truncating searches or dictation',()=>{
+ assert.equal(endOfTurnSilenceMs(),1350);
+ assert.equal(endOfTurnSilenceMs({shortCommand:false}),1350);
+ assert.equal(endOfTurnSilenceMs({shortCommand:true}),1050);
 });
