@@ -539,7 +539,9 @@ test('hands-free picking is bounded and pauses while sound, modals or work is ac
  assert.match(listener,/\.stop\(true\)/);
  assert.match(listener,/request\('\/voice\/transcribe\?'/);
  assert.match(recording,/if\(stopOnSilence\&\&!heardSpeech\)/);
- assert.match(recording,/now-lastSpeech>1350/);
+ assert.match(recording,/now-lastSpeech>endOfTurnSilenceMs\(\{shortCommand\}\)/);
+ assert.match(listener,/stopOnSilence:true,shortCommand:true/);
+ assert.match(recording,/shortCommand\?1050:1350/);
 });
 
 
