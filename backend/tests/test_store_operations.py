@@ -243,7 +243,7 @@ def test_example_files_import_with_counts(setup):
     from pathlib import Path
     c, _ = setup
     for path in sorted((Path(__file__).resolve().parents[2] / 'data' / 'store_examples').glob('*.csv')):
-        preview = imported(c, path.read_text())
+        preview = imported(c, path.read_text(encoding='utf-8'))
         assert not preview['errors'] and preview['counts']['create'] == 3, preview
         assert post(c, '/imports/' + preview['token'] + '/confirm').status_code == 200
     assert len(c.get('/api/warehouse/items').json()) == 44
