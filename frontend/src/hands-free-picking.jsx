@@ -56,7 +56,7 @@ export default function HandsFreePicking({enabled,language,appLanguage=null,coll
     stopWithError(pickingCopy(language,'noMic'));return;
    }
    stopWithError(e.message||pickingCopy(language,'noMic'));
-  },{stopOnSilence:true}).then(r=>{
+  },{stopOnSilence:true,shortCommand:true}).then(r=>{
    if(cancelled)r.stop(true);
    else{recorder=r;Status('listening');}
   }).catch(e=>stopWithError(e.message||pickingCopy(language,'noMic')));
