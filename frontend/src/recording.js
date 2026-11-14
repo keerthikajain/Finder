@@ -14,7 +14,7 @@ export function encodeWav(chunks, sourceRate) {
   for(let i=0;i<count;i++){let sum=0,n=0;const begin=Math.floor(i*sourceRate/rate),end=Math.max(begin+1,Math.floor((i+1)*sourceRate/rate));for(let j=begin;j<end&&j<source.length;j++){sum+=source[j];n++;}const v=Math.max(-1,Math.min(1,sum/(n||1)));view.setInt16(44+i*2,v*(v<0?32768:32767),true);}
   return new Blob([buffer],{type:'audio/wav'});
 }
-export async function startRecording(onComplete,onError,{stopOnSilence=false}={}) {
+// Use a shorter end-of-turn pause only for brief picking commands; preserve the\n// longer pause for item names, model numbers, Telugu phrases and free-form notes.\nexport function endOfTurnSilenceMs({shortCommand=false}={}){return shortCommand?1050:1350;}\n\nexport async function startRecording(onComplete,onError,{stopOnSilence=false,shortCommand=false}={}) {
   if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone unavailable. Open the app on localhost or HTTPS.');
   let stream,context,source,processor,timer,stopped=false;const chunks=[];
   let heardSpeech=false,lastSpeech=0,startedAt=Date.now(),speechFrames=0;
@@ -30,7 +30,7 @@ export async function startRecording(onComplete,onError,{stopOnSilence=false}={}
     if(rms>0.018){speechFrames++;lastSpeech=now;if(speechFrames>=3)heardSpeech=true;}
     // Give speakers room for a natural pause within a size/model or Telugu phrase.
     // This is listening end-of-turn detection, not a delay after transcription.
-    if(heardSpeech&&now-lastSpeech>1350&&now-startedAt>800)stop();
+    if(heardSpeech&&now-lastSpeech>endOfTurnSilenceMs({shortCommand})&&now-startedAt>800)stop();
   };source.connect(processor);processor.connect(context.destination);timer=setTimeout(()=>stop(),28000);return {stop};}
   catch(e){release();throw Error(e.name==='NotAllowedError'?'Microphone permission denied. Allow it in the browser or type your question.':e.message)}
 }
