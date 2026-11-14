@@ -1,0 +1,250 @@
+/* Activity and settings: factual, responsive product controls. */
+.sf-compact-app .sf-activity-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sf-compact-app .sf-activity-intro h2{font-size:clamp(18px,2vw,23px);margin:0 0 5px}
+.sf-compact-app .sf-activity-intro p{font-size:13px;line-height:1.5;color:var(--wh-muted);margin:0;max-width:58ch}
+.sf-compact-app .sf-activity-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.sf-compact-app .sf-activity-metric{border:1px solid var(--wh-border);border-radius:12px;background:var(--wh-soft);padding:12px;min-width:0}
+.sf-compact-app .sf-activity-metric strong{display:block;font-size:clamp(20px,2.6vw,27px);font-variant-numeric:tabular-nums;color:var(--wh-text);line-height:1.2}
+.sf-compact-app .sf-activity-metric span{display:block;margin-top:5px;color:var(--wh-muted);font-size:12px;overflow-wrap:anywhere}
+.sf-compact-app .sf-activity-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:13px;margin-bottom:14px;border-bottom:1px solid var(--wh-border)}
+.sf-compact-app .sf-activity-tabs button{min-height:42px;white-space:normal;text-align:center}
+.sf-compact-app .sf-activity-tabs button[aria-pressed="true"]{background:var(--wh-soft);border-color:var(--wh-accent);color:var(--wh-text);font-weight:700}
+.sf-compact-app .sf-activity-tabs .wh-refresh{margin-left:auto}
+.sf-compact-app .sf-activity-filter{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sf-compact-app .sf-activity-filter h3{margin:0;font-size:16px}
+.sf-compact-app .sf-activity-filter label{display:flex;align-items:center;gap:8px;color:var(--wh-muted);font-size:12px;font-weight:600}
+.sf-compact-app .sf-activity-filter select{width:auto;max-width:100%;min-width:120px;margin:0}
+.sf-compact-app .wh-review-row{min-width:0;overflow-wrap:anywhere}
+.sf-compact-app .wh-review-row code,.sf-compact-app .wh-history-row code{white-space:normal;overflow-wrap:anywhere}
+.sf-compact-app .wh-review-row input,.sf-compact-app .wh-review-row form{min-width:0;max-width:100%}
+.sf-compact-app .sf-settings-page{min-width:0}
+.sf-compact-app .sf-settings-page .sf-more-group,.sf-compact-app .sf-settings-page .sf-account-panel{min-width:0;overflow-wrap:anywhere}
+.sf-compact-app .sf-settings-preferences .sf-more-preference-row{min-width:0;gap:12px;flex-wrap:wrap}
+.sf-compact-app .sf-settings-preferences .sf-more-preference-row select,.sf-compact-app .sf-settings-preferences .sf-more-preference-row button{max-width:100%;box-sizing:border-box}
+.sf-compact-app .sf-settings-page .formgrid>*{min-width:0}
+@media(max-width:700px){
+ .sf-compact-app .sf-activity-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sf-compact-app .sf-activity-metric:last-child{grid-column:1/-1}
+ .sf-compact-app .sf-activity-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sf-compact-app .sf-activity-tabs button{width:100%;min-width:0}
+ .sf-compact-app .sf-activity-tabs .wh-refresh{margin:0}
+ .sf-compact-app .sf-activity-filter{align-items:stretch}
+ .sf-compact-app .sf-activity-filter label{width:100%;justify-content:space-between}
+ .sf-compact-app .sf-settings-preferences .sf-more-preference-row{align-items:stretch}
+ .sf-compact-app .sf-settings-preferences .sf-more-preference-row>label,.sf-compact-app .sf-settings-preferences .sf-more-preference-row>span{flex-basis:100%}
+ .sf-compact-app .sf-settings-preferences .sf-more-preference-row select,.sf-compact-app .sf-settings-preferences .sf-more-preference-row button{width:100%;max-width:100%}
+}
+@media(max-width:360px){.sf-compact-app .sf-activity-overview{grid-template-columns:1fr}.sf-compact-app .sf-activity-metric:last-child{grid-column:auto}}
+
+/* Real Prisma transcript and hands-free warehouse picking affordances. */
+.sf-compact-app .sf-visible-transcript{border:1px solid var(--wh-border,#dedbe5);border-radius:12px;background:var(--wh-soft,#f8f6fc);padding:13px 16px;margin:0 0 16px;overflow-wrap:anywhere}
+.sf-compact-app .sf-visible-transcript strong{display:block;font-size:12px;letter-spacing:.02em;margin-bottom:5px}
+.sf-compact-app .sf-visible-transcript p{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 5px;white-space:pre-wrap}
+.sf-compact-app .sf-visible-transcript small{display:block;line-height:1.4;color:var(--wh-muted,#76717b)}
+.sf-compact-app .sf-guide-transcript{border:1px solid var(--wh-border,#dedbe5);border-radius:10px;padding:10px 12px;background:#fff;display:block;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.sf-compact-app .sf-hands-free-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.5;min-width:0}
+.sf-compact-app .sf-listen-dot{display:block;width:9px;height:9px;flex:0 0 9px;background:#96939b;border-radius:50%}
+.sf-compact-app .sf-listen-dot.active{background:#16a37a;box-shadow:0 0 0 4px rgba(22,163,122,.12)}
+.sf-compact-app .sf-hands-free-status button,.sf-compact-app .sf-stop-listening{border:1px solid var(--wh-border,#dedbe5);border-radius:9px;min-height:38px;padding:7px 12px;font-size:12px;max-width:100%;white-space:normal}
+.sf-compact-app .sf-voice-guide-actions{flex-wrap:wrap;align-items:center;gap:9px;min-width:0}
+.sf-compact-app .sf-voice-guide-heading{min-width:0}
+.sf-compact-app .sf-voice-guide-choices{display:flex;flex-wrap:wrap;gap:8px}
+.sf-compact-app .sf-voice-guide-choices button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.sf-compact-app .sf-guide-transcript,.sf-compact-app .sf-visible-transcript{padding:11px 12px}.sf-compact-app .sf-voice-guide-actions>button{flex:1 1 130px}.sf-compact-app .sf-hands-free-status{width:100%}}
+
+/* Keep longer mixed-script responses and shelf paths inside the phone viewport. */
+.sf-compact-app .wh-response,.sf-compact-app .sf-sample-info,.sf-compact-app .sf-picking-actions,.sf-compact-app .wh-task,.sf-compact-app .wh-task-heading,.sf-compact-app .sf-voice-guide{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sf-compact-app .wh-response{white-space:normal;line-height:1.65}
+.sf-compact-app .sf-picking-actions{flex-wrap:wrap;gap:10px}
+
+/* Compact, readable phone workflow: fewer repeated tall panels and no tiny tap targets. */
+.sf-compact-app .sf-voice-pick-confirm{display:grid;gap:6px;border:1px solid var(--wh-border,#dedbe5);padding:12px;border-radius:12px;background:var(--wh-soft,#f8f6fc);font-size:13px;line-height:1.45;min-width:0}
+.sf-compact-app .sf-voice-pick-confirm strong{font-size:14px}
+.sf-compact-app .sf-voice-pick-confirm p{margin:0;color:var(--wh-muted,#6e6978)}
+.sf-compact-app .sf-voice-pick-confirm>div{display:flex;gap:8px;flex-wrap:wrap}
+.sf-compact-app .sf-voice-pick-confirm button{min-height:42px;padding:8px 14px;border:1px solid var(--wh-border,#dedbe5);border-radius:9px}
+.sf-compact-app .sf-voice-pick-confirm button:first-child{background:var(--wh-accent,#7139d5);color:white}
+@media(max-width:700px){
+ .sf-compact-app .wh-page-heading h1{font-size:clamp(20px,5.8vw,26px);line-height:1.18}
+ .sf-compact-app .wh-page-heading p{font-size:12px;line-height:1.4}
+ .sf-compact-app .wh-panel h2,.sf-compact-app .sf-picking-head h3{font-size:clamp(16px,4.6vw,20px);line-height:1.3}
+ .sf-compact-app .wh-task h3{font-size:16px;line-height:1.3}
+ .sf-compact-app .wh-task-heading small,.sf-compact-app .wh-item-meta,.sf-compact-app .sf-stock-badge{font-size:12px;line-height:1.45}
+ .sf-compact-app .sf-voice-guide-heading strong{font-size:15px}
+ .sf-compact-app .sf-voice-guide-heading small{font-size:12px;line-height:1.4}
+ .sf-compact-app .sf-voice-guide{padding:12px;gap:10px}
+ .sf-compact-app .wh-task,.sf-compact-app .sf-guided-picking{padding:12px}
+ .sf-compact-app .wh-task-heading{gap:8px}
+ .sf-compact-app .wh-section-title h2{font-size:19px}
+ .sf-compact-app .wh-panel .wh-button,.sf-compact-app .wh-panel button{min-height:40px}
+ .sf-compact-app .wh-task .sf-location-check{padding:10px}
+ .sf-compact-app .wh-task .sf-location-check-intro strong{font-size:13px}
+ .sf-compact-app .wh-task .sf-location-check-intro small{font-size:12px}
+ .sf-compact-app .sf-voice-guide-choices button{font-size:12px;padding:8px 10px;min-height:40px}
+ .sf-compact-app .sf-voice-guide-actions{gap:7px}
+ .sf-compact-app .sf-voice-guide-choices{gap:6px}
+ .sf-compact-app .wh-work-grid{gap:12px}
+ .sf-compact-app .sf-visible-transcript p{font-size:14px}
+}
+
+/* Illustration blocks were over 200px tall on phones; preserve the asset with
+   object-fit rather than forcing users to scroll past a half-screen image. */
+@media(max-width:700px){
+ .sf-compact-app.sf-find-page .wh-task-heading>.sf-product-art,
+ .sf-compact-app .sf-find-page .wh-task-heading>.sf-product-art{height:132px!important;min-height:0;max-height:132px;overflow:hidden}
+ .sf-compact-app.sf-find-page .wh-task-heading>.sf-product-art svg,
+ .sf-compact-app .sf-find-page .wh-task-heading>.sf-product-art svg{height:100%;max-height:132px}
+ .sf-compact-app .wh-task-heading>.sf-product-art img{object-fit:contain}
+ .sf-compact-app .sf-location-check-actions{gap:7px;flex-wrap:wrap}
+ .sf-compact-app .sf-location-check-actions button{flex:1 1 125px}
+}
+@media(max-width:420px){
+ .sf-compact-app.sf-find-page .wh-task-heading>.sf-product-art,
+ .sf-compact-app .sf-find-page .wh-task-heading>.sf-product-art{height:108px!important;max-height:108px}
+ .sf-compact-app .wh-task-heading{row-gap:6px}
+ .sf-compact-app .sf-picking-head{gap:8px}
+}
+
+/* Speech in report modals must be visibly readable, never a large empty
+   recording banner. All dimensions respond to narrow phone viewports. */
+.sf-compact-app .sf-report-voice-panel{border:1px solid var(--wh-border,#dedbe5);border-radius:12px;padding:12px;display:grid;gap:9px;margin:12px 0;min-width:0}
+.sf-compact-app .sf-report-voice-panel>strong{font-size:14px;line-height:1.35}
+.sf-compact-app .sf-report-voice-panel>small{font-size:12px;line-height:1.5;color:var(--wh-muted,#777);overflow-wrap:anywhere}
+.sf-compact-app .sf-report-voice-panel>.wh-voice{width:max-content;max-width:100%;background:var(--wh-soft,#f2ebff);color:var(--wh-accent,#6e37d2);border:1px solid var(--wh-border,#dedbe5);min-height:42px;padding:8px 15px}
+.sf-compact-app .sf-report-voice-panel>.wh-voice.recording{background:var(--wh-soft,#f2ebff);color:var(--wh-accent,#6e37d2);border:1px solid currentColor}
+.sf-compact-app .sf-report-transcript{min-width:0;border:1px solid var(--wh-border,#dedbe5);background:var(--wh-surface,#fff);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.sf-compact-app .sf-report-transcript span{display:block;font-size:12px;font-weight:700}
+.sf-compact-app .sf-report-transcript p{margin:4px 0 0;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.sf-compact-app .sf-report-transcript small{display:block;font-size:12px;margin-top:4px;color:var(--wh-muted,#777)}
+.sf-compact-app .sf-report-send-approval{padding:10px;border-radius:10px;background:var(--wh-surface,#fff);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sf-compact-app .sf-report-send-approval strong,.sf-compact-app .sf-report-send-approval p{flex-basis:100%;margin:0}
+.sf-compact-app .sf-report-send-approval button{border:1px solid var(--wh-border,#dedbe5);border-radius:9px;min-height:42px;padding:8px 12px}
+@media(max-width:600px){.sf-compact-app .sf-report-voice-panel{padding:10px}.sf-compact-app .sf-report-voice-panel>.wh-voice{width:100%;justify-content:center}.sf-compact-app .sf-report-transcript p{font-size:13px}}
+
+.sf-compact-app .sf-review-voice{display:grid;gap:7px;margin:9px 0;min-width:0}
+.sf-compact-app .sf-review-voice .wh-voice{justify-self:start;min-height:42px;max-width:100%;padding:8px 13px;background:var(--wh-soft,#f2ebff);color:var(--wh-accent,#6e37d2)}
+.sf-compact-app .sf-review-voice p{padding:10px 12px;margin:0;border:1px solid var(--wh-border,#dedbe5);border-radius:9px;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+@media(max-width:600px){.sf-compact-app .sf-review-voice .wh-voice{width:100%}}
+
+/* Sign-in greeting stays secondary to authentication, even on small screens. */
+.login-shell .sf-welcome-audio{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:8px 0 14px;min-width:0}
+.login-shell .sf-welcome-audio p{font-size:12px;line-height:1.5;margin:0;flex:1 1 230px;max-width:52ch}
+.login-shell .sf-welcome-audio button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--wh-border,#dedbe5);border-radius:10px;background:transparent;font-size:12px;font-weight:600;min-height:40px;padding:7px 10px;white-space:normal}
+.login-shell .sf-welcome-audio button svg{width:17px;height:17px;flex-shrink:0}
+@media(max-width:600px){.login-shell .sf-welcome-audio{gap:6px;margin:6px 0 10px}.login-shell .sf-welcome-audio p{font-size:12px;flex-basis:100%}.login-shell .sf-welcome-audio button{width:100%}}
+
+/* Voice controls must retain readable labels in recording, busy and paused states.
+   Avoid the inherited low-contrast red/pink style used for the search mic. */
+.sf-compact-app .sf-find-page .wh-voice.recording,
+.sf-compact-app.sf-find-page .wh-voice.recording,
+.sf-compact-app .sf-guided-picking .wh-voice.recording,
+.sf-compact-app .wh-modal .wh-voice.recording,
+.wh-modal .wh-voice.recording {
+ background:#9c2850!important;color:#fff!important;border-color:#9c2850!important;
+ opacity:1!important;box-shadow:0 0 0 2px rgba(156,40,80,.12);
+ font-weight:700!important;text-shadow:none!important;
+}
+.sf-compact-app .sf-find-page .wh-voice.recording svg,
+.sf-compact-app .sf-guided-picking .wh-voice.recording svg,
+.wh-modal .wh-voice.recording svg{color:#fff!important;stroke:#fff!important}
+.sf-compact-app .sf-find-page .wh-voice,
+.sf-compact-app .sf-guided-picking .wh-voice,
+.wh-modal .wh-voice{
+ min-width:0;min-height:44px;line-height:1.35;white-space:normal;
+ overflow-wrap:anywhere;word-break:normal;display:inline-flex;align-items:center;gap:8px;
+}
+.sf-compact-app .sf-pick-complete-message{border:1px solid #c6dfc1;border-radius:10px;background:#e6f2e2;color:#31592f;line-height:1.5;padding:11px 13px;font-weight:650;font-size:13px;margin:10px 0}
+@media(max-width:600px){
+ .sf-compact-app .sf-find-page .wh-voice,
+ .sf-compact-app .sf-guided-picking .wh-voice,
+ .wh-modal .wh-voice{font-size:13px}
+}
+
+/* Activity report cards: content-first layout, readable dictation and no flex
+   stretching across the full panel on laptop or phone. */
+.sf-compact-app .wh-review-row.sf-team-report-card{
+ display:grid;gap:15px;
+ padding:18px;margin:14px 0;
+ border:1px solid var(--wh-border,#dedbe5);
+ border-radius:14px;background:var(--wh-surface,#fff);
+ min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+.sf-compact-app .sf-team-report-header{
+ display:flex;justify-content:space-between;align-items:flex-start;gap:8px 14px;flex-wrap:wrap;
+ padding-bottom:12px;border-bottom:1px solid var(--wh-border,#dedbe5);
+}
+.sf-compact-app .sf-team-report-header>.sf-team-report-ident{
+ display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;min-width:0;
+}
+.sf-compact-app .sf-team-report-header .wh-status{font-size:11px}
+.sf-compact-app .sf-team-report-header strong{font-size:14px}
+.sf-compact-app .sf-team-report-header code{font-size:12px;word-break:break-word}
+.sf-compact-app .sf-team-report-header small{font-size:11px;color:var(--wh-muted,#74717c);margin:0;flex:0 1 auto}
+.sf-compact-app .sf-team-report-body{display:grid;gap:13px;min-width:0}
+.sf-compact-app .sf-team-report-description>small,
+.sf-compact-app .sf-team-report-locations small{display:block;font-size:11px;color:var(--wh-muted,#74717c);margin-bottom:5px}
+.sf-compact-app .sf-team-report-description p{font-size:14px;line-height:1.5;margin:0;color:var(--wh-text,#29242f)}
+.sf-compact-app .sf-team-report-locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sf-compact-app .sf-team-report-locations>div{background:var(--wh-input,#faf8fd);padding:11px 12px;border:1px solid var(--wh-border,#dedbe5);border-radius:10px;min-width:0}
+.sf-compact-app .sf-team-report-locations strong{font-size:13px;font-weight:600;overflow-wrap:anywhere;line-height:1.45}
+.sf-compact-app .sf-team-report-verify{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sf-compact-app .sf-team-report-verify button{min-height:42px;white-space:normal}
+.sf-compact-app .sf-team-report-verify small{font-size:11px;color:var(--wh-muted,#74717c);flex:1 1 200px;line-height:1.5}
+.sf-compact-app .wh-review-row.sf-team-report-card form.sf-team-report-resolution{display:grid;align-items:stretch;grid-template-columns:minmax(0,1fr);gap:10px;border-top:1px solid var(--wh-border,#dedbe5);padding-top:14px;margin:0;min-width:0}
+.sf-compact-app .sf-team-report-resolution-heading{display:grid;gap:4px}
+.sf-compact-app .sf-team-report-resolution-heading strong{font-size:14px}
+.sf-compact-app .sf-team-report-resolution-heading small{font-size:12px;line-height:1.5;color:var(--wh-muted,#74717c)}
+.sf-compact-app .wh-review-row.sf-team-report-card form.sf-team-report-resolution>label{display:grid;gap:7px;margin:0;font-size:12px;font-weight:600;min-width:0}
+.sf-compact-app .sf-team-report-resolution textarea{display:block;width:100%;min-height:80px;resize:vertical;box-sizing:border-box;font-size:14px;line-height:1.5}
+.sf-compact-app .sf-team-report-resolution .sf-review-voice{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;max-width:100%}
+.sf-compact-app .sf-team-report-resolution .sf-review-voice .wh-voice{justify-self:start;min-height:44px;max-width:100%;white-space:normal;font-size:12px;line-height:1.45}
+.sf-compact-app .sf-team-report-transcript{min-width:0;max-width:100%;background:var(--wh-input,#faf8fd);border:1px solid var(--wh-border,#dedbe5);border-radius:9px;padding:9px 12px;overflow-wrap:anywhere}
+.sf-compact-app .sf-team-report-transcript strong{display:block;font-size:11px}
+.sf-compact-app .sf-team-report-transcript p{margin:5px 0 0;padding:0;border:0;background:transparent;font-size:13px;line-height:1.5}
+.sf-compact-app .sf-review-voice>.sf-report-voice-error{background:#fff0f3;color:#8b2441;border:1px solid #df9eb0;padding:10px;border-radius:9px;font-size:12px}
+.sf-compact-app .sf-review-voice>small{font-size:11px;color:var(--wh-muted,#74717c)}
+.sf-compact-app .sf-team-report-submit{display:flex;justify-content:flex-end;align-items:center}
+.sf-compact-app .sf-team-report-submit button{min-height:44px;padding:9px 17px}
+.sf-compact-app .sf-team-report-resolved{padding:12px;border-radius:10px;background:var(--wh-soft,#f5f1fb);min-width:0}
+.sf-compact-app .sf-team-report-resolved p{margin:8px 0;line-height:1.5}
+@media(max-width:700px){
+ .sf-compact-app .wh-review-row.sf-team-report-card{padding:12px;gap:12px;margin:10px 0}
+ .sf-compact-app .sf-team-report-header{gap:7px;padding-bottom:9px}
+ .sf-compact-app .sf-team-report-locations{grid-template-columns:minmax(0,1fr)}
+ .sf-compact-app .sf-team-report-verify button{width:100%;justify-content:center}
+ .sf-compact-app .sf-team-report-submit button{width:100%}
+ .sf-compact-app .sf-team-report-resolution textarea{font-size:16px}
+ .sf-compact-app .sf-team-report-resolution .sf-review-voice .wh-voice{width:100%}
+}
+
+
+/* Voice-first workflow additions: keep corrective actions usable on narrow phones. */
+.sf-compact-app .sf-picking-undo{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px;
+ margin:9px 0;
+}
+.sf-compact-app .sf-picking-undo button{
+ min-height:44px;
+ max-width:100%;
+ box-sizing:border-box;
+ padding:9px 14px;
+ border-radius:10px;
+ border:1px solid var(--wh-border,#dedbe5);
+ background:var(--wh-surface,#fff);
+ color:var(--wh-text,#302b36);
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+.sf-compact-app .sf-picking-undo button:focus-visible,
+.sf-compact-app .sf-team-report-verify button:focus-visible{
+ outline:2px solid var(--wh-accent,#8051b8);
+ outline-offset:2px;
+}
+@media(max-width:700px){
+ .sf-compact-app .sf-picking-undo button{flex:1 1 160px}
+ .sf-compact-app .sf-team-report-verify button{flex:1 1 155px}
+ .sf-compact-app .sf-team-report-resolution .wh-voice{max-width:100%}
+}

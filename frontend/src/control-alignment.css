@@ -1,0 +1,374 @@
+/* Final control alignment for the existing authenticated Shop Finder UI.
+   Keep this file after selected-design.css: no React logic or API changes. */
+
+/* Settings: language and appearance controls share one predictable footprint. */
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > label,
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > span {
+  min-width: 0;
+}
+
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > select,
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 180px;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--wh-border);
+  border-radius: 10px;
+  background: var(--wh-surface);
+  color: var(--wh-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > button {
+  cursor: pointer;
+}
+
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > button:hover {
+  border-color: var(--wh-accent);
+  background: var(--wh-soft);
+}
+
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > :is(select, button):focus-visible {
+  outline: 2px solid var(--wh-accent);
+  outline-offset: 2px;
+}
+
+/* Find: keep voice-language choice compact; don't reserve a full button's width. */
+.sf-compact-app.sf-find-page .wh-composer-actions {
+  align-items: center;
+  gap: 9px;
+}
+
+.sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  flex: 0 0 132px;
+  width: 132px;
+  min-width: 0;
+  max-width: 132px;
+  height: 44px;
+  margin: 0;
+}
+
+/* Use one arrow instead of the native select arrow drifting between browsers. */
+.sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang::after {
+  content: "";
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  color: var(--wh-text);
+}
+
+.sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang > select {
+  box-sizing: border-box;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 29px 0 12px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid var(--wh-border) !important;
+  border-radius: 9px !important;
+  background: var(--wh-surface) !important;
+  color: var(--wh-text);
+  font-family: inherit;
+  font-size: 12px !important;
+  font-weight: 600;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang > select:focus-visible {
+  outline: 2px solid var(--wh-accent);
+  outline-offset: 2px;
+}
+
+.sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang > select:hover {
+  border-color: var(--wh-accent) !important;
+}
+
+/* Mobile: input + mic on row one; language + Find on row two.
+   Native select stays a usable touch target without spanning the page. */
+@media (max-width: 700px) {
+  .sf-compact-app.sf-find-page .wh-ask form {
+    display: grid;
+    grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 50px;
+    gap: 9px;
+    align-items: stretch;
+    min-width: 0;
+  }
+
+  .sf-compact-app.sf-find-page .wh-ask #wh-query {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .sf-compact-app.sf-find-page .wh-composer-actions {
+    display: contents;
+  }
+
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice {
+    grid-column: 3;
+    grid-row: 1;
+    width: 50px;
+    min-width: 0;
+    height: 46px;
+    min-height: 46px !important;
+    margin: 0;
+  }
+
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang {
+    display: flex;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: stretch;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 46px;
+    margin: 0;
+  }
+
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang > select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 46px;
+    min-height: 46px;
+  }
+
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-search-submit {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    height: 46px;
+    margin: 0;
+  }
+}
+
+/* Smaller screens: keep both Settings actions full width rather than wrapping
+   into mismatched button and dropdown sizes. */
+@media (max-width: 480px) {
+  .sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > select,
+  .sf-compact-app .sf-settings-page .sf-settings-preferences .sf-more-preference-row > button {
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 350px) {
+  .sf-compact-app.sf-find-page .wh-ask form {
+    grid-template-columns: minmax(0, 108px) minmax(0, 1fr) 46px;
+    column-gap: 7px;
+  }
+
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice {
+    width: 46px;
+  }
+
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang > select {
+    padding-left: 8px !important;
+    padding-right: 24px !important;
+    font-size: 11px !important;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang::after {
+    right: 10px;
+  }
+}
+
+/* Worklist actions: the inherited 10px vertical select padding did not fit
+   the old 32px height, clipping “Request order” on desktop. */
+.sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls > .sf-worklist-order {
+  box-sizing: border-box;
+  flex: 0 0 158px;
+  width: 158px;
+  min-width: 0;
+  max-width: 100%;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 28px 0 12px !important;
+  line-height: normal;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--wh-surface);
+  border: 1px solid var(--wh-border);
+  border-radius: 9px !important;
+  color: var(--wh-text);
+  white-space: nowrap;
+}
+.sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls > button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  min-height: 42px !important;
+  height: 42px;
+  margin: 0;
+  padding: 0 13px;
+  font-size: 12px;
+  line-height: 1.2;
+  border: 1px solid var(--wh-border);
+  border-radius: 9px !important;
+  white-space: nowrap;
+}
+/* The shelf suggestion is a typed draft; recording must not submit a report
+   or change a stored location without an owner's review. */
+.sf-report-flow .sf-report-location {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.sf-report-flow .sf-report-location-field {
+  position: relative;
+  min-width: 0;
+}
+.sf-report-flow .sf-report-location-field > input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 57px 10px 13px;
+}
+.sf-report-flow .sf-report-location-field > .wh-voice.icon-only {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 8px;
+  background: var(--wh-soft) !important;
+  color: var(--wh-accent) !important;
+}
+.sf-report-flow .sf-report-location-field > .wh-voice.icon-only svg {
+  width: 19px;
+  height: 19px;
+}
+.sf-report-flow .sf-report-location-field > .wh-voice.icon-only.recording {
+  background: #fce6e9 !important;
+  color: #a52f4c !important;
+}
+@media (max-width: 900px) {
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 480px) {
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls > .sf-worklist-order,
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls > button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: auto;
+    padding-left: 8px !important;
+    padding-right: 8px;
+  }
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls > .sf-worklist-order {
+    padding-right: 25px !important;
+  }
+}
+/* Optional Prisma V3 language hints; collapsed by default. */
+.sf-compact-app.sf-find-page .sf-voice-hints{
+  border:1px solid var(--wh-border);border-radius:10px;
+  padding:10px 12px;margin-top:12px;background:var(--wh-surface);
+}
+.sf-compact-app.sf-find-page .sf-voice-hints summary{
+  cursor:pointer;color:var(--wh-text);font-size:12px;font-weight:600;
+}
+.sf-compact-app.sf-find-page .sf-voice-hints p{font-size:11px;margin:8px 0;color:var(--wh-muted)}
+.sf-compact-app.sf-find-page .sf-voice-hint-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0 4px;
+}
+.sf-compact-app.sf-find-page .sf-voice-hint-grid label{
+  display:flex;align-items:center;gap:9px;color:var(--wh-text);font-size:12px;min-width:0;
+}
+.sf-compact-app.sf-find-page .sf-voice-hint-grid input{
+  flex:0 0 16px;width:16px;min-width:16px;min-height:16px;height:16px;margin:0;accent-color:var(--wh-accent);
+}
+.sf-compact-app.sf-find-page .sf-voice-hints .sf-voice-hint-error{color:#a42c44;font-weight:600}

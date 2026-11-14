@@ -1,0 +1,20 @@
+/* One unobtrusive welcome, no replay controls. */
+.sf-workspace-greeting{
+ margin:0 0 14px;
+ padding:12px 16px;
+ border:1px solid var(--wh-border,#ded9e4);
+ border-radius:14px;
+ background:var(--wh-soft,#f0e9fa);
+ color:var(--wh-text,#25242a);
+}
+.sf-workspace-greeting p{
+ margin:0;
+ font-size:14px;
+ line-height:1.5;
+ font-weight:600;
+ overflow-wrap:anywhere;
+}
+@media(max-width:480px){
+ .sf-workspace-greeting{padding:11px 12px;margin-bottom:12px}
+ .sf-workspace-greeting p{font-size:13px}
+}

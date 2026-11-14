@@ -1,0 +1,1073 @@
+/* Final responsive guardrails. Loaded last so existing page design remains authoritative.
+   Avoid clipping whole-page overflow: fix children at the layout boundary instead. */
+#root, .sf-compact-app, .sf-compact-app main,
+.sf-compact-app .wh-workspace, .sf-compact-app .wh-results,
+.sf-compact-app .wh-task, .sf-compact-app .wh-review-row,
+.sf-compact-app .sf-guided-picking, .sf-compact-app .sf-report-flow,
+.sf-compact-app .sf-settings-page {
+  min-width: 0;
+  max-width: 100%;
+}
+.sf-compact-app :is(h1,h2,h3,h4,p,strong,small,span,label) {
+  overflow-wrap: break-word;
+}
+.sf-compact-app :is(input,textarea,select) {
+  max-width: 100%;
+  min-width: 0;
+}
+.sf-compact-app img, .sf-compact-app video, .sf-compact-app canvas {
+  max-width: 100%;
+  height: auto;
+}
+.sf-compact-app :is(.sf-guide-transcript,.sf-guide-reply,.sf-team-report-transcript,
+.sf-voice-detail-transcript,.sf-report-voice-panel,.wh-place,.wh-item-meta) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sf-compact-app :is(.sf-voice-guide-actions,.sf-voice-guide-choices,
+.sf-picking-actions,.sf-team-report-submit,.sf-team-report-verify) {
+  min-width: 0;
+}
+.sf-compact-app :is(.sf-voice-guide-actions,.sf-voice-guide-choices,
+.sf-team-report-verify) > button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.sf-compact-app :is(.wh-task-list,.wh-work-grid,.sf-worklist-controls) > * {
+  min-width: 0;
+}
+/* Keep dense catalogue data accessible without making the entire page scroll sideways. */
+.sf-compact-app :is(.table-wrap,.wh-table-wrap,.sf-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 990px) {
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width: 700px) {
+  .sf-compact-app :is(.sf-guided-toolbar,.sf-picking-head,.sf-voice-guide-heading,
+  .wh-section-title,.sf-team-report-header,.sf-review-header,.section-heading) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .sf-compact-app .sf-guided-picking .sf-guided-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 9px;
+  }
+  .sf-compact-app .sf-guided-picking .sf-guided-toolbar > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .sf-compact-app .sf-guided-picking .sf-guided-toolbar > .sf-voice-guide-actions {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sf-compact-app .sf-guided-picking .sf-guided-toolbar > .sf-voice-guide-actions button {
+    min-height: 44px;
+    flex: 1 1 135px;
+  }
+  .sf-compact-app .sf-guided-picking .sf-guided-commands > .sf-voice-guide-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sf-compact-app .sf-guided-picking .sf-guided-commands button {
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+  }
+  .sf-compact-app :is(.sf-report-flow,.sf-team-report-card,.sf-clarify,.wh-clarify)
+    :is(input,textarea,select) {
+    font-size: 16px;
+  }
+  .sf-compact-app .sf-picking-actions > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  .sf-compact-app .sf-picking-actions > div button {
+    min-height: 44px;
+    flex: 1 1 135px;
+    width: auto;
+    max-width: 100%;
+  }
+  .sf-compact-app .sf-team-report-submit button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 370px) {
+  .sf-compact-app .sf-guided-picking .sf-guided-commands button,
+  .sf-compact-app .sf-guided-picking .sf-picking-actions > div button {
+    flex: 1 1 100%;
+  }
+  .sf-compact-app .sf-guided-picking .sf-guided-toolbar > .sf-voice-guide-actions button {
+    flex: 1 1 100%;
+  }
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    width: 100%;
+  }
+  .sf-compact-app.sf-find-page .wh-results .wh-section-title .sf-worklist-controls > * {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+
+/* Screenshot follow-up: search has an input WRAPPER, not a bare input.
+   Place wrapper in the grid; the previous #wh-query positioning could not apply. */
+@media (max-width:700px) {
+  .sf-compact-app.sf-find-page .wh-ask form {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 50px;
+    grid-auto-flow:row;
+    gap:9px;
+    align-items:stretch;
+  }
+  .sf-compact-app.sf-find-page .wh-ask form > .sf-search-input-wrap {
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    min-width:0;
+    margin:0;
+    display:flex;
+    align-items:stretch;
+  }
+  .sf-compact-app.sf-find-page .wh-ask form .sf-search-input-wrap #wh-query {
+    width:100%;
+    min-width:0;
+    height:48px;
+    min-height:48px;
+    margin:0;
+    font-size:16px;
+  }
+  .sf-compact-app.sf-find-page .wh-ask form > .wh-composer-actions {
+    display:contents;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice {
+    grid-column:2;
+    grid-row:1;
+    width:50px;
+    min-width:50px;
+    height:48px;
+    min-height:48px!important;
+    margin:0;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang {
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    height:46px;
+    margin:0;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice-lang > select {
+    height:46px;
+    min-height:46px;
+    width:100%;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-search-submit {
+    grid-column:2;
+    grid-row:2;
+    margin:0;
+    width:100%;
+    min-width:0;
+    min-height:46px;
+    height:46px;
+    padding:8px 7px;
+    font-size:12px;
+    white-space:normal;
+  }
+  /* Search row two needs useful space for both the language and the action. */
+  .sf-compact-app.sf-find-page .wh-ask form {
+    grid-template-columns:minmax(112px,1fr) minmax(140px,1.35fr);
+  }
+  .sf-compact-app.sf-find-page .wh-ask form > .sf-search-input-wrap {
+    grid-column:1 / -1;
+    padding-right:59px;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice {
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+    position:relative;
+    z-index:1;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-search-submit {
+    grid-column:2;
+    font-size:13px;
+  }
+  /* Task actions must be natural height; flex/grid inherited stretching made
+     the purple confirmation control nearly square in the screenshot. */
+  .sf-compact-app.sf-find-page .wh-task .wh-task-footer {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;
+    align-content:start;
+    gap:8px;
+    min-height:0;
+    height:auto;
+  }
+  .sf-compact-app.sf-find-page .wh-task .wh-task-footer > button {
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    height:auto;
+    align-self:center;
+    margin:0;
+    white-space:normal;
+    padding:9px 8px;
+    font-size:12px;
+  }
+  .sf-compact-app.sf-find-page .wh-task .wh-task-footer > div {
+    grid-column:1 / -1;
+    display:block;
+    flex:none;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    margin:0;
+    align-self:start;
+  }
+  .sf-compact-app.sf-find-page .wh-task .wh-task-footer > div > button {
+    display:inline-flex;
+    width:100%;
+    height:auto;
+    min-height:48px;
+    max-height:none;
+    aspect-ratio:auto;
+    padding:11px 12px;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+    line-height:1.3;
+    font-size:13px;
+  }
+  .sf-compact-app.sf-find-page .wh-task .sf-location-check {
+    align-self:stretch;
+    width:100%;
+  }
+  /* Allow scrolling past fixed mobile navigation while keeping all commands reachable. */
+  .sf-compact-app .wh-main-wrap main {
+    padding-bottom:max(118px, calc(105px + env(safe-area-inset-bottom,0px)));
+  }
+  .sf-compact-app .wh-sidebar nav button {
+    min-width:0;
+  }
+  .sf-compact-app .sf-guided-picking .sf-voice-guide {
+    min-width:0;
+    overflow:visible;
+  }
+  .sf-compact-app .sf-guided-picking .sf-voice-guide-choices {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+  }
+  .sf-compact-app .sf-guided-picking .sf-voice-guide-choices button {
+    width:100%;
+    min-width:0;
+    height:auto;
+    min-height:44px;
+    padding:10px 8px;
+  }
+}
+@media (max-width:370px) {
+  .sf-compact-app.sf-find-page .wh-ask form {
+    grid-template-columns:minmax(105px,1fr) minmax(125px,1.2fr);
+    gap:7px;
+  }
+  .sf-compact-app.sf-find-page .wh-ask form > .sf-search-input-wrap {
+    padding-right:53px;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > .wh-voice {
+    width:46px;
+    min-width:46px;
+  }
+  .sf-compact-app .sf-guided-picking .sf-picking-language {
+    display:flex;
+    align-items:stretch;
+    flex-direction:column;
+    gap:6px;
+  }
+  .sf-compact-app .sf-guided-picking .sf-picking-language select {
+    width:100%;
+    min-width:0;
+  }
+}
+
+
+/* Compact picking actions: avoid five tall, full-width buttons on phones. */
+@media (max-width:700px) {
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-commands {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+    align-items:start;
+    padding-top:10px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-commands > .sf-voice-guide-choices {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    flex:none;
+    width:100%;
+    min-width:0;
+    gap:6px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-commands > .sf-voice-guide-secondary {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    flex:none;
+    width:100%;
+    min-width:0;
+    gap:6px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-commands :is(.sf-voice-guide-choices,.sf-voice-guide-secondary) > button {
+    box-sizing:border-box;
+    display:inline-flex;
+    flex:none;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    height:auto;
+    min-height:44px;
+    max-height:none;
+    padding:7px 5px;
+    margin:0;
+    line-height:1.2;
+    font-size:11px;
+    text-align:center;
+    overflow-wrap:anywhere;
+    white-space:normal;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-guide {
+    padding:12px;
+    gap:8px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar {
+    gap:8px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar > .sf-picking-language {
+    flex:0 1 auto;
+    max-width:100%;
+    gap:7px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-picking-language select {
+    box-sizing:border-box;
+    min-width:0;
+    width:auto;
+    max-width:100%;
+    min-height:44px;
+    height:44px;
+    font-size:13px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar > .sf-voice-guide-actions {
+    flex:1 1 100%;
+    width:100%;
+    max-width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:7px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar > .sf-voice-guide-actions > button {
+    flex:0 1 auto;
+    width:auto;
+    max-width:100%;
+    min-width:128px;
+    min-height:44px;
+    padding:8px 13px;
+    font-size:12px;
+    white-space:normal;
+  }
+  /* Do not force task-related buttons into huge blocks. */
+  .sf-compact-app.sf-find-page .wh-task .wh-task-footer {
+    align-items:start;
+    gap:7px;
+  }
+  .sf-compact-app.sf-find-page .wh-task .wh-task-footer > div > button {
+    min-height:44px;
+    padding:9px 11px;
+  }
+  .sf-compact-app.sf-find-page .wh-ask form {
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  .sf-compact-app.sf-find-page .wh-ask form > .sf-search-input-wrap {
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+  }
+  .sf-compact-app.sf-find-page .wh-composer-actions > :is(.wh-voice-lang,.wh-search-submit) {
+    min-width:0;
+    max-width:100%;
+  }
+  .sf-compact-app .wh-topbar,
+  .sf-compact-app .wh-mobile-brand,
+  .sf-compact-app .wh-main-wrap {
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+  }
+  .sf-compact-app .wh-sidebar nav {
+    box-sizing:border-box;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    min-width:0;
+    max-width:100%;
+  }
+  .sf-compact-app .wh-sidebar nav > button {
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+  }
+}
+@media (max-width:370px) {
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-commands > .sf-voice-guide-choices {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-commands > .sf-voice-guide-choices > button {
+    flex:none;
+    min-height:48px;
+    font-size:10px;
+    padding:6px 3px;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar > .sf-voice-guide-actions > button {
+    flex:0 1 auto;
+  }
+}
+
+
+/* Compact paused-voice controls: speaking and resuming belong on the same row.
+   Scope to the exact two-action state, not playback or hands-free states. */
+@media (max-width:700px) {
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar >
+  .sf-voice-guide-actions:has(> .wh-voice):has(> .sf-voice-listen-toggle) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:stretch;
+    gap:8px;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    flex:1 1 100%;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar >
+  .sf-voice-guide-actions:has(> .wh-voice):has(> .sf-voice-listen-toggle) > :is(.wh-voice,.sf-voice-listen-toggle) {
+    display:inline-flex;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    min-height:44px;
+    height:44px;
+    padding:7px 8px;
+    margin:0;
+    align-self:stretch;
+    justify-self:stretch;
+    font-size:12px;
+    line-height:1.2;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:center;
+    flex:none;
+  }
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar >
+  .sf-voice-guide-actions:has(> .wh-voice):has(> .sf-voice-listen-toggle) .wh-wave {
+    display:none;
+  }
+  /* The brand already appears in the fixed mobile navigation.
+     Removing this duplicate avoids an isolated logo after the last card. */
+  .sf-compact-app.sf-find-page .wh-main-wrap main > .wh-footer {
+    display:none;
+  }
+  /* Avoid stacking main padding on top of the navigation-safe wrapper gap. */
+  .sf-compact-app.sf-find-page .wh-main-wrap main {
+    padding-bottom:12px;
+  }
+  .sf-compact-app.sf-find-page .wh-main-wrap {
+    padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));
+  }
+}
+@media (max-width:370px) {
+  .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar >
+  .sf-voice-guide-actions:has(> .wh-voice):has(> .sf-voice-listen-toggle) > :is(.wh-voice,.sf-voice-listen-toggle) {
+    font-size:11px;
+    padding-inline:5px;
+  }
+}
+
+
+/* Find search options: compact, left-aligned and clearly grouped on phones. */
+@media(max-width:700px){
+ .sf-compact-app.sf-find-page .wh-ask-bottom{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  margin:12px 0 12px;
+ }
+ .sf-compact-app.sf-find-page .wh-ask-bottom>label{
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:9px;
+  padding:0 2px;
+  margin:0;
+  width:100%;
+  min-height:28px;
+  font-size:12px;
+  line-height:1.4;
+  text-align:left;
+ }
+ .sf-compact-app.sf-find-page .wh-ask-bottom input[type=checkbox]{
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  min-width:18px;
+  min-height:18px;
+  margin:1px 0 0;
+ }
+ .sf-compact-app.sf-find-page .wh-ask-bottom>.sf-prisma-options{
+  display:flex;
+  align-items:center;
+  width:100%;
+  margin:0;
+  padding:0;
+ }
+ .sf-compact-app.sf-find-page .wh-ask-bottom .sf-prisma-options>.sf-live-mode{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  width:auto;
+  min-width:0;
+  max-width:100%;
+  min-height:44px;
+  padding:8px 12px;
+  margin:0;
+  border-radius:10px;
+  text-align:left;
+  font-size:12px;
+  line-height:1.35;
+  white-space:normal;
+ }
+ .sf-compact-app.sf-find-page .wh-ask-bottom .sf-live-mode input[type=checkbox]{
+  flex:0 0 18px;
+  margin:0;
+ }
+}
+
+
+/* Consistent product-card endings on mobile.
+   All picking states (pending, verified, reported) use the same natural-height
+   action region; never stretch links apart to fill a taller card. */
+@media (max-width:700px) {
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-content:start;
+    align-items:start;
+    gap:12px;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task,
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    align-content:start;
+    gap:0;
+    height:auto;
+    min-height:0;
+    align-self:start;
+    width:100%;
+    box-sizing:border-box;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task > .sf-location-check {
+    flex:0 0 auto;
+    width:100%;
+    height:auto;
+    margin:10px 0 0;
+    align-self:stretch;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task > .sf-location-check summary {
+    padding:8px 0;
+    min-height:36px;
+    line-height:1.4;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task > .wh-task-footer {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-auto-flow:row;
+    align-items:center;
+    align-content:start;
+    justify-content:stretch;
+    gap:7px 8px;
+    width:100%;
+    margin:8px 0 0;
+    padding:0;
+    height:auto;
+    min-height:0;
+    flex:0 0 auto;
+    align-self:stretch;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task > .wh-task-footer > button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    align-self:center;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    height:auto;
+    min-height:44px;
+    margin:0;
+    padding:8px 6px;
+    line-height:1.25;
+    font-size:12px;
+    text-align:center;
+    white-space:normal;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task > .wh-task-footer > div {
+    display:block;
+    grid-column:1 / -1;
+    grid-row:auto;
+    align-self:start;
+    justify-self:stretch;
+    width:100%;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    margin:0;
+    padding:0;
+    flex:none;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task > .wh-task-footer > div > button {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    height:auto;
+    min-height:44px;
+    margin:0;
+    padding:9px 12px;
+    border-radius:10px;
+    line-height:1.3;
+    font-size:13px;
+    text-align:center;
+    white-space:normal;
+    aspect-ratio:auto;
+  }
+  /* The last card needs breathing space, not a forced empty card height. */
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child {
+    margin-bottom:0;
+    padding-bottom:14px;
+  }
+}
+
+
+
+/* Mobile picking: keep all states and actions together, without a tall empty
+   lavender panel. Never change desktop, picking data, or audio lifecycle. */
+@media(max-width:700px){
+ .sf-compact-app.sf-find-page .sf-guided-picking{
+  height:auto;min-height:0;align-self:start;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking>.sf-voice-guide{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  align-content:start;
+  flex:0 0 auto;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  padding:12px;
+  gap:9px;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar{
+  align-content:start;
+  align-items:center;
+  gap:8px;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-toolbar>.sf-voice-current-status{
+  display:block;
+  width:100%;
+  flex:1 1 100%;
+  min-width:0;
+  margin:0;
+  padding:4px 0;
+  line-height:1.35;
+  background:transparent;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-guide-actions{
+  align-content:center;
+  align-items:center;
+  gap:8px;
+  padding:0;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-guide-actions .sf-voice-stop-audio,
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-guide-actions .sf-voice-listen-toggle{
+  flex:0 1 auto;
+  min-width:0;
+  width:auto;
+  height:44px;
+  min-height:44px;
+  padding:8px 12px;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-hands-free-status{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  width:100%;
+  margin:0;
+  padding:0;
+  line-height:1.35;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-listen-dot{
+  position:static;
+  display:inline-block;
+  flex:0 0 8px;
+  width:8px;
+  height:8px;
+  margin:0;
+  align-self:center;
+  border-radius:50%;
+  vertical-align:middle;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-guided-commands{
+  margin:0;
+  padding-top:10px;
+  align-content:start;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-pick-confirm,
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-next-choice{
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  margin:0;
+  padding:10px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  height:auto;
+  min-height:0;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-pick-confirm>div{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  width:100%;
+  align-items:stretch;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-pick-confirm button{
+  min-height:44px;
+  height:auto;
+  max-width:100%;
+  min-width:0;
+  padding:8px 6px;
+  white-space:normal;
+ }
+ .sf-compact-app.sf-find-page .sf-guided-picking .sf-voice-pick-confirm p{
+  margin:0;
+  font-size:12px;
+  line-height:1.4;
+ }
+ /* The wrong-location form is a dialog, not another full page. */
+ .sf-compact-app .sf-report-flow{
+  display:grid;
+  gap:9px;
+  align-content:start;
+  min-width:0;
+ }
+ .sf-compact-app .sf-report-flow>p{
+  margin:0;
+  line-height:1.4;
+  font-size:12px;
+ }
+ .sf-compact-app .sf-report-flow .sf-report-speech-language{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0;
+  width:100%;
+  min-width:0;
+ }
+ .sf-compact-app .sf-report-flow .sf-report-speech-language select{
+  flex:0 1 190px;
+  min-width:0;
+  max-width:100%;
+  min-height:44px;
+ }
+ .sf-compact-app .sf-report-flow .sf-report-step-note{
+  margin:0;
+  padding:10px 12px;
+  font-size:12px;
+  line-height:1.4;
+ }
+ .sf-compact-app .sf-report-flow .sf-report-step-note strong{
+  margin:0;
+ }
+ .sf-compact-app .sf-report-flow .sf-guided-owner-voice{
+  display:grid;
+  gap:8px;
+  min-width:0;
+ }
+ .sf-compact-app .sf-report-flow .sf-guided-owner-voice-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+  min-width:0;
+ }
+ .sf-compact-app .sf-report-flow .sf-guided-owner-voice-actions>button{
+  box-sizing:border-box;
+  display:inline-flex;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  height:auto;
+  margin:0;
+  padding:8px 7px;
+  white-space:normal;
+  text-align:center;
+  font-size:12px;
+ }
+ .sf-compact-app .sf-report-flow .sf-guided-owner-voice-actions>button:only-child{
+  grid-column:1 / -1;
+ }
+ .sf-compact-app .sf-report-flow .sf-guided-owner-voice>small{
+  display:block;
+  font-size:12px;
+  line-height:1.4;
+ }
+ .sf-compact-app .sf-report-flow .sf-report-voice-panel{
+  display:grid;
+  gap:7px;
+  margin:0;
+  padding:12px;
+  min-width:0;
+ }
+ .sf-compact-app .sf-report-flow .sf-report-voice-panel>small{
+  line-height:1.4;
+ }
+ .sf-compact-app .sf-report-flow .sf-report-voice-panel>.wh-voice{
+  min-height:44px;
+  width:auto;
+  max-width:100%;
+  padding:8px 12px;
+  justify-self:start;
+ }
+ .sf-compact-app .sf-report-flow form{
+  display:grid;
+  gap:9px;
+  margin:0;
+ }
+ .sf-compact-app .sf-report-flow form textarea{
+  min-height:75px;
+  resize:vertical;
+  font-size:16px;
+ }
+ .sf-compact-app .sf-report-flow form button{
+  min-height:44px;
+ }
+}
+
+
+/* A picking session with no eligible next item should not leave a large
+   inactive voice panel on the screen. Keep the remaining-items action compact. */
+.sf-compact-app.sf-find-page .sf-picking-remaining {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  border:1px solid var(--wh-border,#e2dce8);
+  border-radius:12px;
+  background:var(--wh-surface,#fff);
+  color:var(--wh-text,#29242f);
+  font-size:13px;
+  font-weight:400;
+  line-height:1.35;
+}
+.sf-compact-app.sf-find-page .sf-picking-remaining button {
+  min-height:44px;
+  width:auto;
+  flex:0 0 auto;
+  font-size:13px;
+  font-weight:500;
+  padding:8px 14px;
+}
+@media(max-width:700px){
+  .sf-compact-app.sf-find-page .sf-picking-remaining {
+    margin:0 0 12px;
+    padding:10px 12px;
+  }
+  .sf-compact-app.sf-find-page .sf-picking-remaining span {
+    flex:1 1 100px;
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .sf-compact-app.sf-find-page :is(.sf-voice-guide-choices,.sf-voice-guide-secondary) button,
+  .sf-compact-app.sf-find-page .sf-voice-command-label,
+  .sf-compact-app.sf-find-page .sf-voice-guide-actions button,
+  .sf-compact-app.sf-find-page .sf-picking-undo button,
+  .sf-compact-app.sf-find-page .sf-picking-actions button,
+  .sf-compact-app .sf-report-flow :is(button,strong),
+  .sf-compact-app.sf-find-page .sf-picking-head>b {
+    font-weight:500;
+  }
+  .sf-compact-app.sf-find-page .sf-picking-head h3 {
+    font-weight:600;
+  }
+}
+
+
+/* Phone-only visual corrections: do not change tablet/desktop or voice logic.
+   The search microphone has anonymous button text for accessibility; place
+   its SVG at the true geometric center rather than flex-centering text+icon. */
+@media (max-width:700px) {
+  .sf-compact-app.sf-find-page .wh-ask .wh-composer-actions > button.wh-voice {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    padding:0!important;
+    gap:0!important;
+    font-size:0!important;
+    line-height:0;
+    overflow:hidden;
+  }
+  .sf-compact-app.sf-find-page .wh-ask .wh-composer-actions > button.wh-voice > svg {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:block;
+    width:24px;
+    height:24px;
+    margin:0;
+    flex:none;
+    pointer-events:none;
+  }
+  .sf-compact-app.sf-find-page .wh-ask .wh-composer-actions > button.wh-voice > .wh-wave {
+    display:none;
+  }
+
+  /* The odd last card must use exactly the same natural-height phone
+     composition as the preceding cards, never the legacy desktop spanning
+     grid. This only applies to a trailing card in a multi-item worklist. */
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) {
+    display:flex!important;
+    flex-direction:column;
+    justify-content:flex-start!important;
+    align-items:stretch;
+    align-self:start;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    grid-template-columns:none;
+    grid-template-rows:none;
+    width:100%;
+    min-width:0;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none;
+    gap:0;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) > :is(.wh-task-heading,.wh-item-meta,.wh-place,.sf-stock-badge,.sf-location-check,.wh-task-footer) {
+    box-sizing:border-box;
+    flex:0 0 auto;
+    align-self:stretch;
+    width:100%;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) > .sf-location-check {
+    margin:10px 0 0!important;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) > .wh-task-footer {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto auto;
+    grid-auto-flow:row;
+    justify-content:stretch;
+    align-content:start;
+    align-items:center;
+    gap:8px;
+    margin:8px 0 0!important;
+    padding:0;
+    height:auto!important;
+    min-height:0!important;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) > .wh-task-footer > button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    align-self:center;
+    width:100%;
+    min-width:0;
+    margin:0!important;
+    min-height:44px;
+    height:auto!important;
+    padding:8px;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) > .wh-task-footer > div {
+    display:block;
+    grid-column:1/-1;
+    grid-row:auto;
+    align-self:start;
+    justify-self:stretch;
+    width:100%;
+    min-width:0;
+    margin:0!important;
+    padding:0;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > .wh-task:last-child:nth-child(odd):not(:first-child) > .wh-task-footer > div > button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:44px;
+    height:auto!important;
+    margin:0!important;
+    padding:9px 12px;
+  }
+}

@@ -1,0 +1,330 @@
+/* Restore Finder's original mobile sign-in composition.
+   The large illustration is background artwork, never a separate banner.
+   Desktop layout remains the two-column connected surface. */
+@media (max-width:760px) {
+  .login-shell {
+    box-sizing:border-box;
+    max-width:100%;
+    overflow-x:clip;
+  }
+  .login-shell .sf-login-layout {
+    display:block;
+    position:relative;
+    isolation:isolate;
+    box-sizing:border-box;
+    width:min(100%,510px);
+    max-width:510px;
+    min-width:0;
+    min-height:0;
+    margin:clamp(12px,3vh,24px) auto 28px;
+    padding:clamp(32px,7vw,54px) 7px 30px;
+    overflow:visible;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  .login-shell .sf-login-art {
+    display:block;
+    position:absolute;
+    inset:-34px -12px -28px;
+    z-index:0;
+    box-sizing:border-box;
+    width:auto;
+    max-width:none;
+    min-width:0;
+    height:auto;
+    flex:none;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    overflow:hidden;
+    opacity:1;
+    pointer-events:none;
+    background:transparent;
+    transform:none;
+  }
+  .login-shell .sf-login-art img {
+    display:block;
+    position:absolute;
+    top:0;
+    left:50%;
+    width:clamp(390px,112%,620px);
+    max-width:none;
+    height:auto;
+    max-height:none;
+    margin:0;
+    flex:none;
+    opacity:.42;
+    object-fit:contain;
+    object-position:center top;
+    transform:translateX(-50%);
+    filter:blur(3px);
+  }
+  .login-shell .sf-login-art > div {
+    display:none;
+  }
+  .login-shell .login-card {
+    display:block;
+    position:relative;
+    z-index:1;
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    height:auto;
+    align-self:auto;
+    margin:0;
+    padding:clamp(19px,4vw,27px);
+    border:1px solid rgba(222,210,236,.88);
+    border-radius:20px;
+    background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:blur(5px);
+    backdrop-filter:blur(5px);
+    box-shadow:0 18px 40px rgba(46,29,68,.12);
+  }
+  .login-shell .login-card :is(input,select,button) {
+    max-width:100%;
+  }
+  .login-shell .login-card :is(.sf-auth-fields,.sf-auth-modes,.sf-login-language,.sf-auth-welcome-row) {
+    min-width:0;
+  }
+}
+@media (max-width:480px) {
+  .login-shell .sf-login-layout {
+    width:100%;
+    padding:36px 4px 27px;
+    margin:10px auto 24px;
+    border:0;
+    border-radius:0;
+    background:transparent;
+  }
+  .login-shell .sf-login-art {
+    display:block;
+    position:absolute;
+    inset:-28px -12px -26px;
+    width:auto;
+    height:auto;
+    padding:0;
+    margin:0;
+    border:0;
+    opacity:1;
+  }
+  .login-shell .sf-login-art img {
+    display:block;
+    width:clamp(390px,125%,540px);
+    max-width:none;
+    max-height:none;
+    opacity:.44;
+    filter:blur(3px);
+  }
+  .login-shell .sf-login-art>div {display:none}
+  .login-shell .login-card {
+    padding:20px 16px 22px;
+    border-radius:18px;
+    background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:blur(5px);
+    backdrop-filter:blur(5px);
+  }
+}
+@media (max-width:360px) {
+  .login-shell .sf-login-layout {padding-inline:3px}
+  .login-shell .login-card {padding:18px 13px 20px}
+  .login-shell .sf-login-art img {width:410px}
+}
+/* Keep the illustration present but protect form readability when the user
+   requests reduced transparency. */
+@media (max-width:760px) and (prefers-reduced-transparency:reduce) {
+  .login-shell .login-card {
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+
+
+/* Undo the old mobile flex-basis:185px subtitle rule. With the welcome row
+   stacked on phones it became a tall empty flex item above App language. */
+@media (max-width:760px) {
+  .login-shell .login-card .sf-auth-welcome-row {
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:stretch;
+    flex:0 0 auto;
+    width:100%;
+    height:auto;
+    min-height:0;
+    gap:0;
+    margin:0 0 14px;
+    padding:0;
+  }
+  .login-shell .login-card .sf-auth-page-subtitle {
+    display:block;
+    flex:0 0 auto;
+    flex-basis:auto;
+    width:100%;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    margin:0;
+    padding:0;
+    font-size:13px;
+    line-height:1.5;
+  }
+  .login-shell .login-card > h1 {
+    margin:0 0 12px;
+  }
+  .login-shell .login-card > .sf-login-language {
+    margin:0 0 16px;
+  }
+}
+@media (max-width:480px) {
+  .login-shell .login-card .sf-auth-welcome-row {
+    margin-bottom:13px;
+  }
+  .login-shell .login-card > h1 {
+    margin-bottom:10px;
+  }
+}
+
+
+/* Compact phone onboarding: retain the blurred illustration and clear form,
+   but remove over-sized controls and repeated vertical spacing. */
+@media (max-width:480px) {
+  .login-shell .sf-login-layout {
+    padding-top:24px;
+    padding-bottom:18px;
+    margin-top:7px;
+    margin-bottom:16px;
+  }
+  .login-shell .login-card {
+    padding:16px 14px 17px;
+    border-radius:17px;
+  }
+  .login-shell .login-card > h1 {
+    font-size:clamp(23px,6.5vw,28px);
+    line-height:1.16;
+    margin:0 0 7px;
+  }
+  .login-shell .login-card .sf-auth-welcome-row {
+    margin:0 0 10px;
+    gap:0;
+  }
+  .login-shell .login-card .sf-auth-page-subtitle {
+    font-size:13px;
+    line-height:1.4;
+    flex:0 0 auto;
+    flex-basis:auto;
+    min-height:0;
+  }
+  .login-shell .login-card > .sf-login-language {
+    gap:8px;
+    min-height:44px;
+    margin:0 0 12px;
+    font-size:12px;
+  }
+  .login-shell .login-card > .sf-login-language select {
+    min-height:44px;
+    height:44px;
+  }
+  .login-shell .login-card .sf-auth-fields {
+    display:grid;
+    gap:10px;
+    margin:0;
+  }
+  .login-shell .login-card .sf-auth-fields > label,
+  .login-shell .login-card .sf-auth-password > label {
+    margin:0;
+    font-size:12px;
+    line-height:1.35;
+  }
+  .login-shell .login-card .sf-auth-fields input {
+    box-sizing:border-box;
+    height:46px;
+    min-height:46px;
+    margin-top:5px;
+    padding:9px 12px;
+    font-size:16px;
+  }
+  .login-shell .login-card .sf-auth-password .sf-password-field {
+    margin-top:5px;
+  }
+  .login-shell .login-card .sf-auth-password .sf-password-field input {
+    margin:0;
+  }
+  .login-shell .login-card .sf-auth-password .sf-password-field button {
+    min-height:40px;
+    height:40px;
+    padding:5px 9px;
+    font-size:12px;
+  }
+  .login-shell .login-card .sf-auth-fields .sf-signin {
+    box-sizing:border-box;
+    height:46px;
+    min-height:46px;
+    margin:3px 0 0;
+    padding:8px 12px;
+    font-size:14px;
+    font-weight:600;
+  }
+  .login-shell .login-card .sf-public-invite {
+    display:grid;
+    gap:10px;
+    margin:14px 0 0;
+    padding:14px;
+    border-radius:14px;
+  }
+  .login-shell .login-card .sf-public-invite > strong {
+    font-size:17px;
+    font-weight:600;
+    line-height:1.25;
+  }
+  .login-shell .login-card .sf-public-invite > p {
+    margin:0;
+    font-size:13px;
+    line-height:1.42;
+  }
+  .login-shell .login-card .sf-public-invite > button.sf-demo-enter {
+    box-sizing:border-box;
+    min-height:46px;
+    height:auto;
+    padding:10px 12px;
+    font-size:13px;
+    line-height:1.25;
+    font-weight:600;
+  }
+  .login-shell .login-card .sf-public-invite > .sf-auth-text-link {
+    box-sizing:border-box;
+    width:100%;
+    min-height:44px;
+    margin:0;
+    padding:5px 3px;
+    justify-self:stretch;
+    font-size:13px;
+    line-height:1.35;
+    font-weight:500;
+    overflow-wrap:anywhere;
+  }
+  .login-shell .login-card .sf-auth-footer {
+    margin:12px 0 0;
+    font-size:12px;
+    line-height:1.4;
+  }
+  .login-shell .login-card .sf-auth-footer .sf-auth-text-link {
+    font-size:inherit;
+    font-weight:600;
+  }
+  .login-shell .login-card .sf-auth-intro,
+  .login-shell .login-card .sf-auth-helper,
+  .login-shell .login-card .sf-auth-support {
+    margin-block:0 10px;
+    font-size:13px;
+    line-height:1.4;
+  }
+}
+@media (max-width:360px) {
+  .login-shell .login-card {padding:15px 12px 16px}
+  .login-shell .login-card .sf-public-invite {padding:12px}
+}
