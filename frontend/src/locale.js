@@ -415,3 +415,9 @@ Object.assign(hindi,{
  'Next item ready.':'अगला सामान तैयार है।',
  'Review remaining items.':'बाकी सामान जाँचें।'
 });
+
+// Generic sign-in heading: translated independently of the older returning-user greeting.
+Object.assign(hindi,{'Welcome to Finder':"Finder में आपका स्वागत है"});
+for(const [code,value] of Object.entries({"bn":"Finder-এ স্বাগতম","mr":"Finder मध्ये आपले स्वागत आहे","gu":"Finder માં આપનું સ્વાગત છે","pa":"Finder ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ","kn":"Finder ಗೆ ಸ್ವಾಗತ","te":"Finder కు స్వాగతం","ta":"Finder-க்கு வரவேற்கிறோம்","ml":"Finder-ലേക്ക് സ്വാഗതം"})){
+ if(additionalLocales[code])additionalLocales[code]['Welcome to Finder']=value;
+}
