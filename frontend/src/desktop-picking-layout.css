@@ -119,3 +119,105 @@
     margin:0;
   }
 }
+
+
+/* Final cascade repair: these selectors intentionally override older
+   selected-design and compact-card rules that force a three-column card.
+   Location is always below the title, never beside a squeezed name. */
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  height:auto;
+  min-height:0;
+  min-width:0;
+  width:100%;
+}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header {
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  gap:8px 14px;
+  align-items:center;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:auto;
+  flex:0 0 auto;
+}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header > .sf-product-art {
+  grid-column:1;
+  grid-row:1;
+  width:88px;
+  min-width:0;
+  max-width:100%;
+  height:88px!important;
+  max-height:88px;
+  flex:none;
+}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-step {display:none}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.sf-product-art) {
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  flex:none;
+}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.sf-product-art) h3,
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header .sf-item-name-guide {
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:break-word;
+  text-align:left;
+}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-status {
+  grid-column:1 / -1;
+  grid-row:2;
+  justify-self:start;
+  width:auto;
+  max-width:100%;
+  margin:0;
+}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > :is(.wh-item-meta,.wh-place,.sf-deferred-pick,.sf-location-check,.wh-task-footer) {
+  position:static;
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:auto;
+  grid-column:auto;
+  grid-row:auto;
+  flex:0 0 auto;
+  box-sizing:border-box;
+}
+.sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .wh-task-footer {
+  display:flex;
+  flex-wrap:wrap;
+}
+@media(max-width:700px){
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header {
+    grid-template-columns:64px minmax(0,1fr);
+    gap:6px 10px;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header > .sf-product-art {
+    width:64px;height:72px!important;max-height:72px;
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .wh-task-footer {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:360px){
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header {
+    grid-template-columns:52px minmax(0,1fr);
+  }
+  .sf-compact-app.sf-find-page .wh-work-grid > .wh-task-list > article.wh-task > .sf-picking-card-header > .sf-product-art {
+    width:52px;height:60px!important;max-height:60px;
+  }
+}
