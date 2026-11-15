@@ -877,7 +877,7 @@ test('denying or reporting leaves item unconfirmed and automatically chooses ano
  assert.match(ui,/await deferPick\(task,index,'reported'\)/);
  assert.match(ui,/await onSave\(report\)/);
  assert.match(ui,/async function retryPick\(line\)/);
- assert.match(ui,/nextItemUi\(appLanguage,'retry'\)/);
+ assert.match(ui,/t\('Review again'\)/);
  assert.match(ui,/!x\.line\.complete&&!x\.line\.deferred_reason/);
  assert.match(server,/def defer_picking\(tid:str,body:PickDefer,request:Request\)/);
  assert.match(server,/def retry_picking\(tid:str,body:PickRetry,request:Request\)/);
