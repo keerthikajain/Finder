@@ -689,7 +689,20 @@ export default function WarehouseApp({user,preferences,logout}){
     return;
    }
    if(answer.line!=null)AL(answer.line);
-   if(answer.action==='verify'&&answer.line!=null){PV({taskId:source.id,line:answer.line,sku:source.lines[answer.line]?.selected?.sku});VGT(pickingUiTip(appLanguage,'confirm'));}
+   if(answer.action==='verify'&&answer.line!=null){
+    // A "Found it" turn must ask the Yes/No question aloud before the next microphone turn.
+    // Keep the confirmation visible if Gnani audio is unavailable; never silently accept Yes.
+    const selected=source.lines[answer.line]?.selected;
+    if(!selected){VGT(pickingUiTip(appLanguage,'available'));return false}
+    PV({taskId:source.id,line:answer.line,sku:selected.sku});
+    VGT(pickingUiTip(appLanguage,'confirm'));
+    VGP(true);
+    if(voice&&!voiceFlowStopped.current){
+     const spoken=await playPickGuidance('verify',source,answer.line);
+     if(!spoken)VGT(pickingUiTip(appLanguage,'confirm'));
+    }
+    return false;
+   }
    if(answer.action==='report'&&answer.line!=null){
     reportResumeRef.current=handsFree&&!voiceGuidePaused;
     PV(null);VGP(true); // Stop the pick microphone before changing to the report step.
