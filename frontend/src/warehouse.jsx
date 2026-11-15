@@ -516,9 +516,10 @@ export default function WarehouseApp({user,preferences,logout}){
    audio.current.onended=()=>{
     if(serial!==playbackSerial.current)return;
     SP(false);
-    // The first/next item must hand back to the microphone automatically.
+    // Every spoken picking prompt, including the Yes/No verification question,
+     // must hand back to the microphone automatically after playback.
     // Never undo a deliberate Stop, a paused pick, or a confirmation dialog.
-    if(['start','next','repeat'].includes(command)&&!voiceFlowStopped.current
+    if(['start','next','repeat','verify'].includes(command)&&!voiceFlowStopped.current
       &&handsFree&&source.picking?.status==='active'&&!source.picking?.paused
       &&!manual&&page==='find'&&!modal)VGP(false);
    };
