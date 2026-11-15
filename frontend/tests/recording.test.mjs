@@ -17,5 +17,5 @@ test('capture is capped at 28 seconds and empty input is rejected',async()=>{
 test('short picking commands use faster silence stop without truncating searches or dictation',()=>{
  assert.equal(endOfTurnSilenceMs(),1350);
  assert.equal(endOfTurnSilenceMs({shortCommand:false}),1350);
- assert.equal(endOfTurnSilenceMs({shortCommand:true}),1050);
+ assert.equal(endOfTurnSilenceMs({shortCommand:true}),1800);
 });

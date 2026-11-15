@@ -16,7 +16,7 @@ export function encodeWav(chunks, sourceRate) {
 }
 // Short picking commands can finish sooner; preserve normal timing for full phrases.
 // Keep the default profile for product names, models, reports and owner review.
-export function endOfTurnSilenceMs({shortCommand=false}={}){return shortCommand?1050:1350;}
+export function endOfTurnSilenceMs({shortCommand=false}={}){return shortCommand?1800:1350;}
 
 export async function startRecording(onComplete,onError,{stopOnSilence=false,shortCommand=false}={}) {
   if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone unavailable. Open the app on localhost or HTTPS.');
@@ -31,10 +31,10 @@ export async function startRecording(onComplete,onError,{stopOnSilence=false,sho
     let power=0;
     for(let i=0;i<values.length;i++)power+=values[i]*values[i];
     const rms=Math.sqrt(power/values.length),now=Date.now();
-    if(rms>0.018){speechFrames++;lastSpeech=now;if(speechFrames>=3)heardSpeech=true;}
+    if(rms>0.018){speechFrames++;lastSpeech=now;if(speechFrames>=6)heardSpeech=true;}
     // Give speakers room for a natural pause within a size/model or Telugu phrase.
     // This is listening end-of-turn detection, not a delay after transcription.
-    if(heardSpeech&&now-lastSpeech>endOfTurnSilenceMs({shortCommand})&&now-startedAt>800)stop();
+    if(heardSpeech&&now-lastSpeech>endOfTurnSilenceMs({shortCommand})&&now-startedAt>(shortCommand?3000:800))stop();
   };source.connect(processor);processor.connect(context.destination);timer=setTimeout(()=>stop(),28000);return {stop};}
   catch(e){release();throw Error(e.name==='NotAllowedError'?'Microphone permission denied. Allow it in the browser or type your question.':e.message)}
 }
