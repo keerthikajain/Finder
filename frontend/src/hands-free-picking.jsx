@@ -45,7 +45,11 @@ export default function HandsFreePicking({enabled,language,appLanguage=null,coll
      shouldContinue=false;stopWithError(pickingCopy(language,'noMic'));
     }
    }catch(e){
-    shouldContinue=false;stopWithError(e.message||pickingCopy(language,'noMic'));
+    // An intermittent STT 502 should offer a fresh voice turn, not permanently
+    // halt the guided/locations choice. Never repeat a recognized command.
+    if(/no usable transcript/i.test(String(e.message||''))&&++silenceRef.current<2){
+     shouldContinue=true;Status('listening');
+    }else{shouldContinue=false;stopWithError(e.message||pickingCopy(language,'noMic'));}
    }finally{
     if(!cancelled&&shouldContinue)Next(n=>n+1);
    }
