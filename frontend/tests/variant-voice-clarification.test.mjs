@@ -24,7 +24,7 @@ test('spoken clarification does not save a pick or select a guessed SKU',async()
 
 test('recorded speech allows 1350ms pauses to capture full phrases',async()=>{
  const src=await readFile(new URL('../src/recording.js',import.meta.url),'utf8');
- assert.match(src,/heardSpeech&&now-lastSpeech>endOfTurnSilenceMs\(\{shortCommand\}\)&&now-startedAt>800/);
+ assert.match(src,/heardSpeech&&now-lastSpeech>endOfTurnSilenceMs\(\{shortCommand\}\)&&now-startedAt>\(shortCommand\?3000:800\)/);
  assert.match(src,/shortCommand\?1050:1350/);
  assert.match(src,/if\(speechFrames>=3\)heardSpeech=true/);
 });
