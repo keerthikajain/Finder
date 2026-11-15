@@ -4,9 +4,9 @@ import {readFile} from 'node:fs/promises';
 
 test('picking card reserves readable title width and wraps at narrow breakpoints',async()=>{
  const css=await readFile(new URL('../src/warehouse.css',import.meta.url),'utf8');
- assert.match(css,/\.wh-task-heading\{display:grid;grid-template-columns:auto auto minmax\(0,1fr\) auto/);
- assert.match(css,/\.wh-task-heading \.sf-item-name-guide\{[^}]*word-break:normal/);
- assert.match(css,/@media\(max-width:850px\)/);
+ assert.match(css,/\.sf-picking-card-header\{display:grid;grid-template-columns:96px minmax\(0,1fr\)/);
+ assert.match(css,/\.sf-picking-card-header \.sf-item-name-guide\{[^}]*word-break:normal/);
+ assert.match(css,/@media\(max-width:700px\)\{\.wh-task-list > article\.wh-task > \.sf-picking-card-header\{grid-template-columns:72px minmax\(0,1fr\)/);
 });
 test('deferred cards identify item and reuse retry and owner review paths',async()=>{
  const src=await readFile(new URL('../src/warehouse.jsx',import.meta.url),'utf8');
