@@ -28,7 +28,7 @@ test('busy and failed sign-in states remain accessible and error content is esca
  assert.match(html,/role="alert"/);assert.match(html,/&lt;script&gt;/);
 });
 test('Hindi login translates new labels while retaining credential field names',()=>{
- const html=render({},'hi');assert.match(html,/आपका स्वागत है/);
+ const html=render({},'hi');assert.match(html,/Finder में आपका स्वागत है/);
  assert.match(html,/name="username"/);assert.match(html,/पासवर्ड दिखाएँ/);
  assert.doesNotMatch(html,/Use your team account/);
 });
@@ -52,7 +52,7 @@ test('sign in offers only account credentials, with role determined by the backe
  assert.match(html,/name="username"/);
  assert.match(html,/name="password"/);
  assert.doesNotMatch(html,/name="role"|Sign in as|type="radio"/);
- assert.match(html,/<h1>Welcome back<\/h1>/);
+ assert.match(html,/<h1>Welcome to Finder<\/h1>/);
  assert.doesNotMatch(html,/Your role and permissions are identified automatically/);
  assert.doesNotMatch(html,/sf-auth-modes|aria-label="Account access"/);
  assert.match(html,/Join workspace/);
@@ -86,7 +86,7 @@ test('login has Finder branding and a readable language control inside the form 
  assert.match(html,/<header class="sf-login-header">/);
  assert.match(html,/<span>finder<\/span>/);
  assert.doesNotMatch(html,/shopfinder/);
- assert.match(html,/<section[^>]*class="glass login-card"[^>]*>[\s\S]*?<h1>Welcome back<\/h1>[\s\S]*?<label class="sf-login-language">/);
+ assert.match(html,/<section[^>]*class="glass login-card"[^>]*>[\s\S]*?<h1>Welcome to Finder<\/h1>[\s\S]*?<label class="sf-login-language">/);
  assert.match(html,/aria-label="App language"/);
  const header=html.split('</header>')[0];
  assert.doesNotMatch(header,/sf-login-language|<select/);
@@ -135,9 +135,9 @@ test('login and registration expose all ten persistent interface languages',asyn
  const html=render();
  const expected=['en','hi','bn','mr','gu','pa','kn','te','ta','ml'];
  for(const code of expected)assert.match(html,new RegExp('value="'+code+'"'));
- assert.match(render({},'kn'),/ಮತ್ತೆ ಸ್ವಾಗತ/);
- assert.match(render({},'ta'),/மீண்டும் வரவேற்கிறோம்/);
- assert.match(render({},'bn'),/আবার স্বাগতম/);
+ assert.match(render({},'kn'),/Finder ಗೆ ಸ್ವಾಗತ/);
+ assert.match(render({},'ta'),/Finder-க்கு வரவேற்கிறோம்/);
+ assert.match(render({},'bn'),/Finder-এ স্বাগতম/);
  const file=await (await import('node:fs/promises')).readFile(new URL('../src/accounts.jsx',import.meta.url),'utf8');
  assert.match(file,/finder-app-language/);
  assert.match(file,/document\.documentElement\.lang/);
