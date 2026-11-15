@@ -86,7 +86,7 @@ test('login has Finder branding and a readable language control inside the form 
  assert.match(html,/<header class="sf-login-header">/);
  assert.match(html,/<span>finder<\/span>/);
  assert.doesNotMatch(html,/shopfinder/);
- assert.match(html,/<section[^>]*class="glass login-card"[^>]*>[\s\S]*?<h1>Welcome back<\/h1>[\s\S]*?<label class="sf-login-language">/);
+ assert.match(html,/<section[^>]*class="glass login-card"[^>]*>[\s\S]*?<h1>Welcome to Finder<\/h1>[\s\S]*?<label class="sf-login-language">/);
  assert.match(html,/aria-label="App language"/);
  const header=html.split('</header>')[0];
  assert.doesNotMatch(header,/sf-login-language|<select/);
