@@ -7,7 +7,7 @@ test('location audio explicitly hands back to microphone after it finishes',asyn
  const section=s.slice(s.indexOf('async function playPickGuidance('),s.indexOf('async function applyNextChoice('));
  assert.match(section,/audio\.current\.onended=\(\)=>\{/);
  assert.match(section,/if\(serial!==playbackSerial\.current\)return/);
- assert.match(section,/\['start','next','repeat'\]\.includes\(command\)/);
+ assert.match(section,/\['start','next','repeat','verify'\]\.includes\(command\)/);
  assert.match(section,/!voiceFlowStopped\.current/);
  assert.match(section,/handsFree&&source\.picking\?\.status==='active'/);
  assert.match(section,/!manual&&page==='find'&&!modal\)VGP\(false\)/);

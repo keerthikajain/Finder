@@ -1022,6 +1022,6 @@ test('hands-free microphone starts only after first or resumed location audio en
  assert.match(src,/VGP\(true\);\s*N\(t\('Picking started\.'\)\);\s*if\(guided\)await playPickGuidance\('start',next/);
  assert.match(src,/VGP\(true\); \/\/ The repeated location must finish before listening resumes/);
  assert.match(src,/PV\(null\);VGP\(true\); \/\/ Wait until the spoken location finishes/);
- assert.match(src,/audio\.current\.onended=\(\)=>\{[\s\S]*?if\(\['start','next','repeat'\]\.includes\(command\)[\s\S]*?VGP\(false\);/);
+ assert.match(src,/audio\.current\.onended=\(\)=>\{[\s\S]*?if\(\['start','next','repeat','verify'\]\.includes\(command\)[\s\S]*?VGP\(false\);/);
  assert.match(src,/audio\.current\.onerror=\(\)=>\{[\s\S]*?VGP\(true\);/);
 });
