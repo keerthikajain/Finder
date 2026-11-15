@@ -47,7 +47,7 @@ export default function HandsFreePicking({enabled,language,appLanguage=null,coll
    }catch(e){
     // An intermittent STT 502 should offer a fresh voice turn, not permanently
     // halt the guided/locations choice. Never repeat a recognized command.
-    if(/no usable transcript/i.test(String(e.message||''))&&++silenceRef.current<2){
+    if(/no usable transcript|gnani connection failed|(?:HTTP|status)\s*(?:502|503|504)|bad gateway|service unavailable/i.test(String(e.message||''))&&++silenceRef.current<2){
      shouldContinue=true;Status('listening');
     }else{shouldContinue=false;stopWithError(e.message||pickingCopy(language,'noMic'));}
    }finally{
