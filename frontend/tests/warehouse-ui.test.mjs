@@ -823,7 +823,7 @@ test('one explicit search confirmation starts first shelf narration and automati
  const src=await readFile(new URL('../src/warehouse.jsx',import.meta.url),'utf8');
  assert.match(src,/\[handsFree,HF\]=useState\(true\)/);
  assert.match(src,/const guided=voice&&PICKING_VOICE_LANGUAGES\.includes\(next\.language\)/);
- assert.match(src,/VGP\(!\(guided&&handsFree\)\)/);
+ assert.match(src,/VGP\(true\);\s*N\(t\('Picking started\.'\)\)/);
  assert.match(src,/if\(guided\)await playPickGuidance\('start',next/);
  assert.match(src,/onClick=\{\(\)=>pickAction\('start'\)\}/);
  assert.match(src,/!busy&&!speaking&&!modal&&page==='find'/);
@@ -1014,4 +1014,14 @@ test('mobile Find keeps query full width and separates mic language and submit c
  assert.match(rules,/\.wh-results \.wh-section-title h2 \.sf-work-summary\{/);
  assert.match(rules,/\.sf-worklist-controls select,/);
  assert.match(rules,/padding-bottom:calc\(112px \+ env\(safe-area-inset-bottom\)\)/);
+});
+
+
+test('hands-free microphone starts only after first or resumed location audio ends',async()=>{
+ const src=await readFile(new URL('../src/warehouse.jsx',import.meta.url),'utf8');
+ assert.match(src,/VGP\(true\);\s*N\(t\('Picking started\.'\)\);\s*if\(guided\)await playPickGuidance\('start',next/);
+ assert.match(src,/VGP\(true\); \/\/ The repeated location must finish before listening resumes/);
+ assert.match(src,/PV\(null\);VGP\(true\); \/\/ Wait until the spoken location finishes/);
+ assert.match(src,/audio\.current\.onended=\(\)=>\{[\s\S]*?if\(\['start','next','repeat'\]\.includes\(command\)[\s\S]*?VGP\(false\);/);
+ assert.match(src,/audio\.current\.onerror=\(\)=>\{[\s\S]*?VGP\(true\);/);
 });
