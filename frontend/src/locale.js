@@ -402,6 +402,8 @@ for(const [code,words] of Object.entries(uiLanguageCoverage)){
 Object.assign(hindi,{'Show words as I speak':'बोलते समय शब्द दिखाएँ'});
 if(additionalLocales.te)Object.assign(additionalLocales.te,{'Show words as I speak':'మాట్లాడుతున్నప్పుడు పదాలను చూపించు'});
 
+Object.assign(hindi,{'Review again':'फिर से जाँचें','Review reports':'रिपोर्ट की समीक्षा करें'});
+
 // Short picking notices: keep every visible status localized.
 Object.assign(hindi,{
  'Picking started.':'सामान चुनना शुरू हुआ।',

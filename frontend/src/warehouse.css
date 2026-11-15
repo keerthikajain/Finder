@@ -47,3 +47,25 @@ body{background:var(--wh-bg);color:var(--wh-text)}.wh-app{font-size:14px;line-he
  .sf-compact-app .sf-lookup-items button{flex:1 1 150px;white-space:normal}
  .sf-compact-app .sf-lookup-mode{padding:14px}
 }
+
+/* Picking cards: keep names legible even when the location card shares a row. */
+.wh-task,.wh-task-list,.wh-work-grid{min-width:0}
+.wh-task-heading{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0}
+.wh-task-heading>div{min-width:0;flex:initial}
+.wh-task-heading h3,.wh-task-heading small{overflow-wrap:break-word;word-break:normal}
+.wh-task-heading .sf-item-name-guide{max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal;text-align:left}
+.wh-task-heading .wh-status{margin-left:0;white-space:normal;max-width:170px;text-align:center;justify-self:end}
+.wh-task-heading .wh-art{flex-shrink:0}
+.sf-deferred-pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){
+ .wh-task-heading{grid-template-columns:auto minmax(0,1fr);align-items:start}
+ .wh-task-heading .wh-art{grid-row:span 2}
+ .wh-task-heading .wh-step{display:none}
+ .wh-task-heading .wh-status{grid-column:2;justify-self:start;max-width:100%}
+}
+@media(max-width:480px){
+ .wh-task{padding:14px}
+ .wh-task-heading{gap:10px}
+ .wh-task-heading .wh-art{width:76px;height:90px}
+ .wh-task-heading h3{font-size:17px;line-height:1.3}
+}
