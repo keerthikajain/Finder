@@ -49,59 +49,44 @@ body{background:var(--wh-bg);color:var(--wh-text)}.wh-app{font-size:14px;line-he
 }
 
 
-/* Unified picking-card header. Status never competes with the product title. */
-.wh-task-list > article.wh-task{display:block;min-width:0;width:100%;box-sizing:border-box}
-.wh-task-list > article.wh-task > .sf-picking-card-header{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;row-gap:8px;align-items:center;width:100%;min-width:0;box-sizing:border-box}
-.wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{grid-column:1;grid-row:1 / span 2;width:96px;height:104px;min-width:0;max-width:100%;margin:0}
-.wh-task-list > article.wh-task > .sf-picking-card-header > .wh-step{display:none}
-.wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.wh-art){grid-column:2;grid-row:1;min-width:0;width:100%;max-width:100%;flex:none;align-self:end}
-.wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.wh-art) h3{margin:4px 0;font-size:19px;line-height:1.3;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word}
-.wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.wh-art) small{display:block;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word}
-.wh-task-list > article.wh-task > .sf-picking-card-header .sf-item-name-guide{display:inline-block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:break-word;text-align:left}
-.wh-task-list > article.wh-task > .sf-picking-card-header > .wh-status{grid-column:2;grid-row:2;justify-self:start;align-self:start;margin:0;max-width:100%;white-space:normal;text-align:left;font-size:11px}
-.wh-task-list > article.wh-task > .wh-item-meta,.wh-task-list > article.wh-task > .wh-place,.wh-task-list > article.wh-task > .sf-deferred-pick{display:flex;max-width:100%;min-width:0;box-sizing:border-box}
-.wh-task-list > article.wh-task > .wh-place{display:block;margin-top:12px}
-@media(max-width:700px){.wh-task-list > article.wh-task > .sf-picking-card-header{grid-template-columns:72px minmax(0,1fr);column-gap:12px}.wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{width:72px;height:84px}.wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.wh-art) h3{font-size:17px}.wh-task-list > article.wh-task > .sf-picking-card-header > .wh-status{font-size:10px}}
-@media(max-width:360px){.wh-task-list > article.wh-task > .sf-picking-card-header{grid-template-columns:60px minmax(0,1fr);column-gap:9px}.wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{width:60px;height:72px}}
-
-
-/* Finding/picking only: preserve the same compact header for every item state. */
+/* Single shared picking-card layout for every status. Keep location below the heading. */
 .wh-work-grid > .wh-task-list{min-width:0;grid-template-columns:minmax(0,1fr)}
-.wh-task-list > article.wh-task{min-width:0;max-width:100%;overflow-wrap:normal}
+.wh-task-list > article.wh-task{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 .wh-task-list > article.wh-task > .sf-picking-card-header{
-  display:grid;grid-template-columns:clamp(60px,18%,88px) minmax(0,1fr);
-  grid-template-rows:auto auto;align-items:center;align-content:start;
-  gap:4px 12px;min-width:0;max-width:100%;height:auto;
+  display:grid;grid-template-columns:88px minmax(0,1fr);
+  grid-template-rows:auto auto;gap:8px 14px;align-items:center;
+  width:100%;min-width:0;max-width:100%;height:auto;box-sizing:border-box
 }
 .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{
-  grid-column:1;grid-row:1 / span 2;width:100%;height:84px;min-width:0
+  grid-column:1;grid-row:1;display:grid;width:88px;height:88px;min-width:0;max-width:100%;margin:0
 }
+.wh-task-list > article.wh-task > .sf-picking-card-header > .wh-step{display:none}
 .wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.wh-art){
-  grid-column:2;grid-row:1;min-width:0;width:auto;max-width:100%;flex:none;
-  overflow-wrap:normal;word-break:normal
+  grid-column:2;grid-row:1;min-width:0;width:100%;max-width:100%;flex:none
 }
 .wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.wh-art) h3{
-  min-width:0;width:100%;font-size:18px;overflow-wrap:break-word;word-break:normal
+  display:block;margin:4px 0;font-size:18px;line-height:1.3;
+  width:100%;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word
 }
 .wh-task-list > article.wh-task > .sf-picking-card-header .sf-item-name-guide{
-  width:auto;max-width:100%;min-width:0;white-space:normal;
-  overflow-wrap:break-word;word-break:normal
+  display:block;width:100%;max-width:100%;min-width:0;
+  white-space:normal;word-break:normal;overflow-wrap:break-word;text-align:left
 }
 .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-status{
-  grid-column:2;grid-row:2;justify-self:start;align-self:start;
-  width:max-content;max-width:100%;margin:0;padding:3px 7px;
-  line-height:1.35;font-size:10px;white-space:normal
+  grid-column:1 / -1;grid-row:2;justify-self:start;align-self:start;
+  width:auto;max-width:100%;margin:0;white-space:normal;line-height:1.35
 }
+.wh-task-list > article.wh-task > .wh-item-meta{min-width:0;max-width:100%;flex-wrap:wrap}
+.wh-task-list > article.wh-task > .wh-place{display:block;min-width:0;max-width:100%;box-sizing:border-box;margin-top:12px}
+.wh-task-list > article.wh-task > .wh-task-footer{flex-wrap:wrap}
+.wh-task-list > article.wh-task > .wh-task-footer > div{flex-wrap:wrap}
 @media(max-width:700px){
-  .wh-task-list > article.wh-task > .sf-picking-card-header{
-    grid-template-columns:64px minmax(0,1fr);gap:4px 10px
-  }
-  .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{height:72px}
+  .wh-task-list > article.wh-task > .sf-picking-card-header{grid-template-columns:64px minmax(0,1fr);gap:6px 10px}
+  .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{width:64px;height:72px}
   .wh-task-list > article.wh-task > .sf-picking-card-header > div:not(.wh-art) h3{font-size:16px}
-  .wh-task-list > article.wh-task .wh-task-footer > div{flex-wrap:wrap;justify-content:flex-start}
   .wh-task-list > article.wh-task .wh-task-footer button{max-width:100%}
 }
 @media(max-width:360px){
-  .wh-task-list > article.wh-task > .sf-picking-card-header{grid-template-columns:52px minmax(0,1fr);gap:4px 8px}
-  .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{height:60px}
+  .wh-task-list > article.wh-task > .sf-picking-card-header{grid-template-columns:52px minmax(0,1fr);gap:6px 8px}
+  .wh-task-list > article.wh-task > .sf-picking-card-header > .wh-art{width:52px;height:60px}
 }
