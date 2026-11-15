@@ -473,7 +473,7 @@ export default function WarehouseApp({user,preferences,logout}){
   if(!task||busy||pickPaused)return;
   await run(async()=>{
    const next=await api('/tasks/'+task.id+'/picking/retry',{line});
-   T(next);AL(line);PV(null);VGP(!(voice&&handsFree));
+   T(next);AL(line);PV(null);VGP(true); // Wait until the spoken location finishes before opening the microphone.
    N(t('Item ready to pick again.'));
    if(voice&&auto&&!voiceFlowStopped.current)await playPickGuidance('repeat',next,line);
    R(await request('/warehouse/tasks'));
@@ -736,7 +736,9 @@ export default function WarehouseApp({user,preferences,logout}){
   voiceFlowStopped.current=false;
   VGC('');VGT('');
   const guided=voice&&PICKING_VOICE_LANGUAGES.includes(next.language);
-  VGP(!(guided&&handsFree));
+  // Keep hands-free recognition paused until the first location was actually spoken.
+  // playPickGuidance.onended will open the microphone after successful playback.
+  VGP(true);
   N(t('Picking started.'));
   if(guided)await playPickGuidance('start',next,Math.max(0,nextPendingPickIndex(next.lines)));
  }else{VGP(true);VGT('');N(t('Picking complete.'));if(voice&&!voiceFlowStopped.current)await playFixedVoice('pick_done',next.language)}void request('/warehouse/tasks').then(R).catch(()=>{});})}
@@ -750,7 +752,7 @@ export default function WarehouseApp({user,preferences,logout}){
    if(action==='resume'){
     voiceFlowStopped.current=false;
     const guided=voice&&PICKING_VOICE_LANGUAGES.includes(next.language);
-    VGP(!(guided&&handsFree));
+    VGP(true); // The repeated location must finish before listening resumes.
     N(t('Picking resumed.'));
     if(guided)await playPickGuidance('repeat',next,Math.max(0,nextPendingPickIndex(next.lines)));
    }else N(t('Picking paused.'));
